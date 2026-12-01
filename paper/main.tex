@@ -1,0 +1,50 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Computing total restrained coalitions on trees}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+The total restrained coalition number of an arbitrary tree is computable in polynomial time. A fixed leaf forces a common coalition partner, and distinct local color demands can be assigned to feasible children by a matching.
+\end{abstract}
+\maketitle
+\section{The tree problem}
+
+A set \(S\subseteq V(G)\) totally restrained dominates \(G\) if every vertex has a neighbor in \(S\), and every vertex outside \(S\) has a neighbor outside \(S\). A total restrained coalition partition has no part with this property, but each part forms a union with another part that has it. The parameter \(C_{\mathrm{tr}}\) is the maximum number of parts. Chellali et al.\ ask for a polynomial algorithm on trees \cite[Section~5, direction~4]{source}.
+
+\begin{theorem}
+There is a deterministic polynomial-time algorithm that computes \(C_{\mathrm{tr}}(T)\) and recovers a maximizing partition for every tree \(T\) with at least two vertices. The singleton has \(C_{\mathrm{tr}}=\infty\) by the convention of the source.
+\end{theorem}
+
+\begin{proof}
+Every totally restrained dominating set of a tree with at least two vertices contains every leaf and its unique neighbor. If a leaf were outside, its unique neighbor would be required both inside and outside. Once the leaf is inside, that neighbor must be inside to dominate it. Fix a leaf. Its part \(H\) must belong to every coalition, as used in \cite[Theorem~2.12]{source}. A partition into \(k+1\ge3\) parts is therefore valid precisely when all \(H\cup P_i\) dominate in the required way and the individual parts are invalid. Use color \(0\) for \(H\) and colors \(1,\ldots,k\) for the parts \(P_i\).
+
+For every vertex \(v\), domination by all unions says that the neighbor colors contain \(0\), or contain all positive colors. For a vertex of positive color \(a\), restraint for all unions that omit \(v\) says that for each \(i\ne a\) there is a neighbor of positive color different from \(i\). Equivalently there is a neighbor of color \(a\), or there are neighbors of two distinct positive colors. For color \(0\) there is no restraint condition. These tests imply every positive-colored vertex has a positive-colored neighbor. Thus \(H\) itself fails precisely when some witness \(w\) has no color-\(0\) neighbor. Conversely the two tests and the existence of \(w\) produce a valid partition. All positive colors occur among the neighbors of \(w\). Every leaf lies in all \(H\cup P_i\) and hence, because \(k\ge2\), in \(H\). Thus \(H\) is nonempty and each individual \(P_i\) fails by missing a leaf. The witness makes \(H\) fail.
+
+For each \(k=2,\ldots,n-1\) and each candidate \(w\), root the tree at \(w\). The bottom-up Boolean table at vertex \(v\) is indexed by the color \(a\) at \(v\) and the color \(b\) of its parent, with a sentinel for the absent parent. It records extendability through the subtree. The valid colors of each child come from its table entries with parent color \(a\). At the root remove color \(0\) from each child's list. Reject if a list is empty.
+
+For any remaining entry, enumerate candidate sets of required colors among the neighbors. At the root the only candidate is all positive colors. This also supplies a same-color neighbor if its own color is positive. Away from the root take all positive colors as one candidate. If \(a=0\), the additional candidate is \(\{0\}\). If \(a>0\), the additional candidates are \(\{0,a\}\) and \(\{0,i,j\}\) over distinct positive \(i,j\). The equivalences above show that one candidate must be met, and that satisfying any candidate suffices.
+
+Delete \(b\) from a candidate if it is present. Make a bipartite graph between its remaining required colors and the children, with an edge when the child permits the color. Accept if a matching saturates every required color for some candidate. A valid coloring yields such a matching, since a child supplies a single color. Conversely assign the matched children their matched colors and fill other children from the nonempty lists. Their subtree colorings can be combined independently because the graph is a tree. This proves the table invariant and gives a witness by backtracking.
+
+There are \(O(n^2)\) choices of \((k,w)\), \(n\) vertices, \(O(n^2)\) states per vertex, and \(O(n^2)\) candidates per state. Solving each matching by ordinary augmenting paths on \(O(n)\) vertices costs \(O(n^3)\). This gives a conservative \(O(n^{10})\) bound. Return the largest successful \(k+1\), or two if no such test succeeds. Two parts always exist for \(n\ge2\): a leaf singleton and its complement are invalid individually and together give the entire vertex set. For \(n=1\) apply Observation~2.2 of \cite{source}.
+\end{proof}
+
+\section{A local example}
+
+Suppose three required colors \(c_1,c_2,c_3\) remain. Give the first child the feasible list \(\{c_1,c_3\}\), the second \(\{c_1,c_2\}\), and the third \(\{c_2,c_3\}\). Matching \(c_i\) to child \(i\) supplies all three. Testing the colors independently would fail to detect when several colors can only be supplied by a common child. The assignment step is related to neighborhood-flow algorithms for locally constrained homomorphisms \cite{treeflow}, while the short list of admissible demands comes from total restrained domination.
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the local restraint equivalence for children with positive colors and at least two available colors. Finite replays serve as diagnostics. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5 @@
+name = "tree_coalition_polynomial_algorithm"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

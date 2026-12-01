@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "positive_colors": 2,
+      "max_children": 4,
+      "instances": 56172
+    },
+    {
+      "positive_colors": 3,
+      "max_children": 4,
+      "instances": 1398100
+    },
+    {
+      "positive_colors": 4,
+      "max_children": 3,
+      "instances": 1014750
+    }
+  ],
+  "total": 2469022,
+  "mismatches": 0
+}

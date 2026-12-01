@@ -1,0 +1,13 @@
+name: Exact diagnostic
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node verification/replay.js > actual.txt && diff -u receipts/replay.js.txt actual.txt
+      - run: python3 -IB verification/check-local.py > actual.txt && diff -u receipts/check-local.py.txt actual.txt

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "Computing total restrained coalitions on trees"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "Computing total restrained coalitions on trees"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/tree-coalition-polynomial-algorithm"
