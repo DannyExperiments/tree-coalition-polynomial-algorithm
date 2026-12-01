@@ -1,3 +1,3 @@
-# Citation status
+# Citation
 
-Private candidate. No DOI has been issued.
+DannyExperiments, version 1.0.0. [Version DOI](https://doi.org/10.5281/zenodo.24721902).

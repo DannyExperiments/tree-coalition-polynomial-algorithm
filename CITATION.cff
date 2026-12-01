@@ -1,12 +1,17 @@
+---
 cff-version: 1.2.0
-message: "Cite the manuscript using these details."
-title: "Computing total restrained coalitions on trees"
+message: Cite this version of the manuscript and proof archive.
+title: Computing total restrained coalitions on trees
 type: software
 authors:
-  - name: DannyExperiments
+- name: DannyExperiments
 preferred-citation:
   type: article
-  title: "Computing total restrained coalitions on trees"
+  title: Computing total restrained coalitions on trees
   authors:
-    - name: DannyExperiments
-repository-code: "https://github.com/DannyExperiments/tree-coalition-polynomial-algorithm"
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24721902
+  year: 2026
+repository-code: https://github.com/DannyExperiments/tree-coalition-polynomial-algorithm
+version: 1.0.0
+doi: 10.5281/zenodo.24721902
